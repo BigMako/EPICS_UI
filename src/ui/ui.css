@@ -1,0 +1,283 @@
+:root {
+  /* Backgrounds */
+  --color-bg:        #121417;
+  --color-surface:   #1B1F24;
+
+  /* Text */
+  --color-text:      #E6E6E6;
+  --color-text-muted:#A0A4AB;
+
+  /* Accent */
+  --color-accent:    #5DA9E9;
+
+  /* Optional semantic helpers */
+  --color-border:    #2A2F36;
+  --color-hover:     #242A31;
+}
+
+/** Light theme (optional) */
+
+/* [data-theme="light"] {
+  --color-bg: #F5F7FA;
+  --color-surface: #FFFFFF;
+  --color-text: #121417;
+  --color-text-muted: #5F6368;
+} */
+
+/* document.documentElement.setAttribute("data-theme", "light"); */
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden; /* no scrolling */
+
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+/** Main Page Styles */
+.app-shell {
+  height: 100%;
+  display: grid;
+  grid-template-rows: 32px 1fr; /* title bar + button grid */
+}
+
+#grid-container {
+  height: 100%;      
+  width: 100%;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+
+  gap: clamp(16px, 2vw, 32px);
+  padding: clamp(16px, 3vw, 40px);
+
+  box-sizing: border-box;
+}
+
+.title-bar {
+  height: 32px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 12px;
+
+  background-color: var(--color-surface);
+  color: var(--color-text);
+
+  border-bottom: 1px solid var(--color-border);
+
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+
+  -webkit-app-region: drag;
+}
+
+/** Button Styles */
+.close-button {
+  -webkit-app-region: no-drag;
+  background: transparent;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/** Rover Styles */
+.rover-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Reserve space so text changes don't shift layout */
+.rover-status {
+  margin: 0;
+  min-height: 24px;     /* ✅ prevents jumping */
+  width: 360px;         /* ✅ keeps centering stable */
+  text-align: center;
+
+  color: var(--color-text);
+  opacity: 0.9;
+  font-size: 0.95rem;
+}
+
+/* Better themed back button */
+.back-button {
+  -webkit-app-region: no-drag;
+
+  padding: 10px 14px;
+  border-radius: 10px;
+
+  background: var(--color-surface);
+  color: var(--color-text);
+
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+
+  transition: transform 120ms ease, background-color 120ms ease, border-color 120ms ease;
+}
+
+.back-button:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(93, 169, 233, 0.45);
+}
+
+.back-button:active {
+  transform: scale(0.98);
+}
+
+.project {
+    /* display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 1.2rem;
+    font-weight: 500;
+
+    background-color: #f2f2f2;
+    border-radius: 8px; */
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+
+    font-size: clamp(1rem, 2vw, 1.5rem); /* responsive text */
+
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    border-radius: 16px;
+}
+
+.arrow-button {
+  font-size: 64px;
+  width: 80px;
+  height: 80px;
+
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+
+.arrow-button:hover {
+  background-color: var(--color-hover);
+}
+
+
+/* #rover-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+} */
+
+#rover-container {
+  height: 100%;
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  /* spacing between heading / header / dpad */
+  gap: 24px;
+
+  /* keep it off the title bar edges */
+  padding: clamp(20px, 4vw, 48px);
+
+  box-sizing: border-box;
+}
+
+
+/* D-pad grid */
+.dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 80px);
+  grid-template-rows: repeat(3, 80px);
+  gap: 10px;
+}
+
+/* Base button style */
+/* .dpad-btn {
+  font-size: 48px;
+  font-weight: bold;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: #2a2a2a;
+  color: white;
+
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+} */
+
+.dpad-btn {
+  width: 80px;
+  height: 80px;
+
+  display: grid;
+  place-items: center;
+
+  font-size: 48px;
+  line-height: 1;          /* ✅ removes baseline weirdness */
+  padding: 0;              /* ✅ no padding offsets */
+
+  font-weight: 700;
+
+  background-color: var(--color-surface);
+  color: var(--color-text);
+
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+
+  cursor: pointer;
+}
+
+
+/* Positioning like a controller */
+.up {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.left {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.right {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.down {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+/* Interaction feedback */
+.dpad-btn:hover {
+  background-color: #3a3a3a;
+}
+
+.dpad-btn:active {
+  transform: scale(0.95);
+}
